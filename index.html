@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temu Rasa — Kue &amp; Roti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --kertas:#efe6d3; --kertas2:#e6dac3; --tinta:#33241b; --pekat:#2a1d16; --bata:#9a4b2e; --pudar:#7d6a5a; --garis:#cdbd9f; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; scroll-padding-top:72px; }
+  body { font-family:"Cormorant Garamond", Georgia, serif; font-size:19px; color:var(--tinta); background:var(--kertas); line-height:1.7; }
+  h1,h2,h3,.judul { font-family:"Playfair Display", Georgia, serif; font-weight:400; }
+  a { color:inherit; }
+  img { display:block; max-width:100%; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 26px; }
+  section { padding:100px 0; }
+  .label { font-size:13px; letter-spacing:5px; text-transform:uppercase; color:var(--bata); display:block; margin-bottom:14px; }
+  .orn { display:flex; align-items:center; gap:14px; color:var(--bata); margin:22px 0; }
+  .orn::before,.orn::after { content:""; height:1px; background:currentColor; flex:1; opacity:.5; }
+  .orn i { width:7px; height:7px; background:currentColor; transform:rotate(45deg); }
+  .tengah { text-align:center; } .tengah .orn { max-width:260px; margin-left:auto; margin-right:auto; }
+  h2 { font-size:clamp(30px,5vw,46px); line-height:1.2; }
+
+  /* NAV */
+  nav { position:fixed; inset:0 0 auto 0; z-index:30; background:rgba(42,29,22,.96); border-bottom:1px solid #4a372b; }
+  nav .wrap { display:flex; align-items:center; justify-content:space-between; height:68px; gap:16px; }
+  .brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:#f1e6cf; font-family:"Playfair Display",Georgia,serif; letter-spacing:4px; font-size:16px; white-space:nowrap; }
+  .brand img { width:38px; height:38px; border-radius:50%; }
+  .menu { display:flex; gap:28px; overflow-x:auto; }
+  .menu a { color:#cdbd9f; text-decoration:none; font-size:13px; letter-spacing:3px; text-transform:uppercase; white-space:nowrap; transition:.2s; }
+  .menu a:hover { color:#fff; }
+
+  /* HERO */
+  #home { background:var(--pekat); color:#f1e6cf; padding:130px 0 90px; position:relative; }
+  #home::before { content:""; position:absolute; inset:84px 22px 22px; border:1px solid #5a4536; pointer-events:none; }
+  #home .wrap { display:grid; grid-template-columns:1.05fr 1fr; gap:50px; align-items:center; position:relative; }
+  #home .label { color:#c98f6a; }
+  #home h1 { font-size:clamp(52px,9vw,98px); letter-spacing:8px; line-height:1.02; color:#fff; }
+  .slogan { font-style:italic; font-size:clamp(22px,3vw,30px); color:#e2cfa8; }
+  #home .orn { color:#c98f6a; max-width:360px; }
+  #home .deskripsi { color:#c9b99f; max-width:440px; margin-bottom:34px; }
+  .btn { display:inline-block; padding:14px 34px; border:1px solid #c98f6a; color:#f1e6cf; text-decoration:none; font-size:13px; letter-spacing:4px; text-transform:uppercase; transition:.25s; margin:0 10px 10px 0; }
+  .btn:hover { background:#c98f6a; color:var(--pekat); }
+  .btn.isi { background:#c98f6a; color:var(--pekat); } .btn.isi:hover { background:#f1e6cf; border-color:#f1e6cf; }
+  .btn.gelap { color:var(--tinta); border-color:var(--tinta); } .btn.gelap:hover { background:var(--tinta); color:var(--kertas); }
+  .lengkung { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; align-items:end; }
+  .lengkung div { border:1px solid #6b5443; padding:6px; border-radius:200px 200px 0 0; }
+  .lengkung img { width:100%; object-fit:cover; border-radius:200px 200px 0 0; }
+  .lengkung div:nth-child(1) img { height:300px; } .lengkung div:nth-child(2) img { height:360px; } .lengkung div:nth-child(3) img { height:300px; }
+
+  .strip { background:var(--kertas2); padding:46px 0; border-bottom:1px solid var(--garis); }
+  .strip img { width:100%; max-width:960px; margin:0 auto; border:1px solid var(--garis); }
+
+  /* PROFIL USAHA */
+  .dua { display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:start; }
+  .dua p { color:#55443a; margin-bottom:16px; }
+  .manfaat { list-style:none; counter-reset:n; border-top:1px solid var(--garis); }
+  .manfaat li { counter-increment:n; padding:18px 0 18px 54px; border-bottom:1px solid var(--garis); position:relative; }
+  .manfaat li::before { content:counter(n, upper-roman); position:absolute; left:0; top:17px; font-family:"Playfair Display",Georgia,serif; color:var(--bata); font-size:20px; }
+  .manfaat strong { font-family:"Playfair Display",Georgia,serif; font-weight:400; display:block; font-size:20px; }
+  .manfaat span { color:var(--pudar); font-size:17px; line-height:1.5; display:block; }
+
+  /* PRODUK */
+  #produk { background:var(--kertas2); border-top:1px solid var(--garis); border-bottom:1px solid var(--garis); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:44px 28px; margin-top:56px; }
+  .kartu .foto { border:1px solid var(--garis); padding:8px; background:var(--kertas); margin-bottom:16px; }
+  .kartu .foto div { aspect-ratio:4/5; overflow:hidden; }
+  .kartu img { width:100%; height:100%; object-fit:cover; transition:transform .6s; }
+  .kartu:hover img { transform:scale(1.05); }
+  .kartu .baris { display:flex; justify-content:space-between; align-items:baseline; gap:10px; border-bottom:1px dotted var(--pudar); padding-bottom:6px; }
+  .kartu h3 { font-size:21px; }
+  .kartu .harga { color:var(--bata); font-weight:600; white-space:nowrap; font-size:19px; }
+  .kartu p { color:var(--pudar); font-size:17px; line-height:1.5; margin-top:8px; }
+
+  /* TENTANG */
+  #tentang { background:var(--pekat); color:#e8dcc4; }
+  #tentang .label { color:#c98f6a; } #tentang h2 { color:#fff; } #tentang .dua p { color:#c9b99f; }
+  .logo-besar { width:170px; height:170px; border-radius:50%; margin-bottom:28px; border:1px solid #6b5443; padding:5px; }
+  .visi { font-style:italic; font-size:clamp(22px,2.6vw,27px); line-height:1.55; color:#fff; border-left:2px solid #c98f6a; padding-left:22px; margin:8px 0 0; }
+  #tentang h3 { font-family:"Cormorant Garamond",serif; font-size:13px; letter-spacing:5px; text-transform:uppercase; color:#c98f6a; margin-bottom:12px; }
+  .misi { list-style:none; counter-reset:m; }
+  .misi li { counter-increment:m; padding:13px 0 13px 46px; border-bottom:1px solid #4a372b; position:relative; font-size:17px; line-height:1.55; color:#d6c8ae; }
+  .misi li::before { content:counter(m, upper-roman); position:absolute; left:0; top:12px; font-family:"Playfair Display",Georgia,serif; color:#c98f6a; }
+
+  /* KONTAK */
+  .kontak { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:34px; margin:50px 0 40px; text-align:left; }
+  .kontak div { border-top:1px solid var(--tinta); padding-top:16px; }
+  .kontak small { font-size:12px; letter-spacing:4px; text-transform:uppercase; color:var(--bata); display:block; margin-bottom:6px; }
+  footer { background:var(--pekat); color:#a8977f; text-align:center; padding:40px 20px; font-size:14px; letter-spacing:4px; text-transform:uppercase; }
+  footer img { width:64px; height:64px; border-radius:50%; margin:0 auto 14px; }
+
+  @media (max-width:820px){
+    #home .wrap,.dua{grid-template-columns:1fr; gap:44px}
+    #home::before{inset:80px 10px 10px} section{padding:72px 0}
+    .lengkung div:nth-child(n) img{height:220px} .lengkung div:nth-child(2) img{height:260px}
+    .brand span{display:none} .menu{gap:20px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#home" class="brand"><img src="foto/logo.jpg" alt="Logo Temu Rasa"><span>TEMU RASA</span></a>
+    <div class="menu">
+      <a href="#home">Home</a><a href="#usaha">Usaha</a><a href="#produk">Produk</a><a href="#tentang">Tentang</a><a href="#kontak">Kontak</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<header id="home">
+  <div class="wrap">
+    <div>
+      <span class="label">Kue &amp; Roti · Kartasura</span>
+      <h1>TEMU<br>RASA</h1>
+      <div class="orn"><i></i></div>
+      <p class="slogan">“Satu Gigitan, Banyak Cerita”</p>
+      <p class="deskripsi" style="margin-top:18px">Aneka kue dan roti dengan bahan pilihan, dibuat segar untuk setiap momen berharga Anda.</p>
+      <a href="#produk" class="btn isi">Lihat Menu</a><a href="#kontak" class="btn">Pesan Sekarang</a>
+    </div>
+    <div class="lengkung">
+      <div><img src="foto/lapis-legit.jpg" alt="Lapis Legit"></div>
+      <div><img src="foto/fudgy-brownies.jpg" alt="Fudgy Brownies"></div>
+      <div><img src="foto/chiffon-cake.jpg" alt="Chiffon Cake"></div>
+    </div>
+  </div>
+</header>
+
+<div class="strip"><div class="wrap"><img src="foto/banner.jpg" alt="Temu Rasa Kue dan Roti"></div></div>
+
+<!-- PROFIL USAHA -->
+<section id="usaha">
+  <div class="wrap dua">
+    <div>
+      <span class="label">Profil Usaha</span>
+      <h2>Kue segar untuk setiap momen.</h2>
+      <div class="orn" style="max-width:200px"><i></i></div>
+      <p>Temu Rasa adalah usaha UMKM di bidang kue dan roti yang menyediakan aneka kue basah dan kering dengan harga terjangkau. Produk kami meliputi Lapis Legit, Mandarin, Fudgy Brownies, Bolu Pisang, Bolu Gulung, Rainbow Cake, Chiffon Cake, Abon Roll, Donat, dan Bolen Pisang.</p>
+      <p>Semua dibuat dari bahan pilihan dan dibuat segar agar rasa dan teksturnya terjaga. Kue kami cocok untuk camilan keluarga, hidangan acara, maupun hadiah.</p>
+    </div>
+    <div>
+      <span class="label">Manfaat Website bagi Usaha</span>
+      <ol class="manfaat">
+        <li><strong>Informasi selalu tersedia</strong><span>Pelanggan bisa lihat produk, harga, dan kontak kapan saja.</span></li>
+        <li><strong>Jangkauan pasar lebih luas</strong><span>Usaha bisa dikenal sampai di luar wilayah sekitar.</span></li>
+        <li><strong>Citra lebih profesional</strong><span>Pelanggan lebih percaya pada usaha yang punya website.</span></li>
+        <li><strong>Pemesanan lebih mudah</strong><span>Lewat tombol WhatsApp, cukup satu klik.</span></li>
+        <li><strong>Promosi hemat biaya</strong><span>Lebih murah dari brosur atau spanduk dan mudah diperbarui.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUK -->
+<section id="produk">
+  <div class="wrap">
+    <div class="tengah">
+      <span class="label">Menu Kami</span>
+      <h2>Sepuluh sajian andalan</h2>
+      <div class="orn"><i></i></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- TENTANG -->
+<section id="tentang">
+  <div class="wrap dua">
+    <div>
+      <img src="foto/logo.jpg" alt="Logo Temu Rasa" class="logo-besar">
+      <span class="label">Tentang Kami</span>
+      <h2>Teman di setiap momen.</h2>
+      <div class="orn" style="max-width:200px"><i></i></div>
+      <p>TEMU RASA merupakan usaha kuliner yang bergerak di bidang produksi dan pemasaran aneka kue serta camilan manis yang menghadirkan perpaduan cita rasa lezat, kualitas produk, dan harga yang bersahabat. TEMU RASA hadir untuk menjadi teman dalam setiap momen, mulai dari camilan santai bersama keluarga, teman saat berkumpul, hingga hidangan spesial untuk berbagai perayaan.</p>
+      <p>Kami menyediakan beragam pilihan produk, mulai dari kue tradisional hingga kreasi modern yang disukai berbagai kalangan. Dengan mengutamakan cita rasa, kualitas, dan kepuasan pelanggan, TEMU RASA ingin menghadirkan pengalaman menikmati kue yang bukan sekadar mengenyangkan, tetapi juga menciptakan kenangan di setiap gigitannya.</p>
+    </div>
+    <div>
+      <h3>Visi</h3>
+      <p class="visi">Menjadi brand bakery pilihan yang dikenal karena cita rasa khas, kualitas terpercaya, dan inovasi produk yang mampu menghadirkan kebahagiaan serta menciptakan momen berkesan bagi setiap pelanggan.</p>
+      <h3 style="margin-top:38px">Misi</h3>
+      <ol class="misi">
+        <li>Menghadirkan cita rasa berkualitas dengan menyediakan aneka kue dan camilan yang lezat serta memperhatikan kualitas bahan dan proses pembuatannya.</li>
+        <li>Berinovasi mengikuti tren dengan mengembangkan variasi produk yang menarik, kreatif, dan sesuai dengan selera konsumen masa kini.</li>
+        <li>Memberikan harga yang bersahabat agar produk berkualitas dapat dinikmati oleh berbagai kalangan masyarakat.</li>
+        <li>Mengutamakan kepuasan pelanggan melalui pelayanan yang ramah, responsif, dan memberikan pengalaman berbelanja yang menyenangkan.</li>
+        <li>Membangun hubungan dengan pelanggan melalui produk yang konsisten dan mampu menjadi bagian dari berbagai momen spesial.</li>
+        <li>Mengembangkan pemasaran digital dengan memanfaatkan website dan media sosial untuk memperluas jangkauan pasar serta memperkuat identitas brand TEMU RASA.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak">
+  <div class="wrap tengah">
+    <span class="label">Kontak</span>
+    <h2>Pesan kue favorit Anda.</h2>
+    <div class="orn"><i></i></div>
+    <p style="color:#55443a">Hubungi kami untuk pemesanan, pesanan acara, atau sekadar bertanya.</p>
+    <div class="kontak">
+      <div><small>Alamat</small>Jl. Pandawa, Pucangan, Kartasura,<br>Sukoharjo, Jawa Tengah, Indonesia</div>
+      <div><small>WhatsApp</small><a href="https://wa.me/6285803541740">0858-0354-1740</a></div>
+      <div><small>Email</small><a href="mailto:temurasa@gmail.com">TEMURASA@GMAIL.COM</a></div>
+    </div>
+    <a href="https://wa.me/6285803541740" class="btn gelap">Pesan via WhatsApp</a>
+  </div>
+</section>
+
+<footer><img src="foto/logo.jpg" alt="">Temu Rasa · Kue &amp; Roti<br><span style="font-size:12px;letter-spacing:3px">© 2026 · Kartasura</span></footer>
+
+<script>
+  const produk = [
+    ['Lapis Legit',    'lapis-legit',    'Rp 38.000', 'Kue berlapis tipis dengan aroma rempah dan mentega, bertekstur padat, lembut, dan legit.'],
+    ['Mandarin',       'mandarin',       'Rp 40.000', 'Cake lembut dengan lapisan selai nanas yang manis dan wangi, cocok untuk teman minum teh.'],
+    ['Fudgy Brownies', 'fudgy-brownies', 'Rp 40.000', 'Brownies coklat pekat dengan tekstur fudgy yang lumer dan manisnya pas.'],
+    ['Bolu Pisang',    'bolu-pisang',    'Rp 30.000', 'Bolu empuk dari pisang matang, wangi alami dan manis yang tidak berlebihan.'],
+    ['Bolu Gulung',    'bolu-gulung',    'Rp 24.000', 'Bolu lembut digulung dengan isian krim yang manis dan mudah dipotong untuk berbagi.'],
+    ['Rainbow Cake',   'rainbow-cake',   'Rp 24.000', 'Kue berlapis warna-warni yang ceria, lembut, dan cocok untuk acara ulang tahun.'],
+    ['Chiffon Cake',   'chiffon-cake',   'Rp 37.000', 'Cake ringan dan mengembang dengan tekstur sangat lembut, tidak terlalu manis.'],
+    ['Abon Roll (isi 6)',   'abon-roll',     'Rp 32.000', 'Roll lembut dengan taburan abon gurih, perpaduan manis dan asin yang pas.'],
+    ['Donat (isi 6)',       'donat',         'Rp 30.000', 'Donat empuk dengan topping manis, enak disantap hangat sebagai camilan.'],
+    ['Bolen Pisang (isi 8)','bolen-pisang',  'Rp 38.000', 'Pastry renyah berisi pisang manis yang lumer, dengan kulit lapis yang garing.']
+  ];
+  document.getElementById('grid').innerHTML = produk.map(p => `
+    <article class="kartu">
+      <div class="foto"><div><img src="foto/${p[1]}.jpg" alt="${p[0]}" loading="lazy"></div></div>
+      <div class="baris"><h3>${p[0]}</h3><span class="harga">${p[2]}</span></div>
+      <p>${p[3]}</p>
+    </article>`).join('');
+</script>
+</body>
+</html>
